@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Desk Lamp Drawing</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #222;
+      font-family: sans-serif;
+    }
+    #hint {
+      position: fixed;
+      top: 16px;
+      color: #eee;
+      font-size: 14px;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+  <div id="hint">Click and hold on the canvas to turn the lamp on</div>
+  <script>
+    /*
+      Originally built on Khan Academy:
+      https://www.khanacademy.org/computer-programming/blue-snow/5920859136409600
+
+      Image reference:
+      https://i.ytimg.com/vi/qNtLJsrzoI0/maxresdefault.jpg
+
+      Ported from ProcessingJS (Khan Academy) to p5.js
+    */
+
+    function setup() {
+      createCanvas(400, 400);
+      angleMode(DEGREES);
+    }
+
+    function draw() {
+      background(255, 251, 166);
+
+      if (mouseIsPressed) {
+
+        //lamp
+        var lampX = 200;
+        var lampY = 100;
+        strokeWeight(5);
+        stroke(0, 0, 0);
+        fill(255, 248, 105);
+        quad(lampX - 20, lampY - 30 + 8, lampX + 29, lampY - 30 + 8, lampX + 43, lampY + 37, lampX - 40 + 8, lampY + 37);
+        //stand of lamp
+        line(lampX + 6, lampY + 90, lampX + 6, lampY + 41);
+        //lamp bottom support
+        fill(255, 204, 0);
+        arc(lampX + 8, lampY + 110, 50, 50, 180, 360);
+        //lamp bottom support shadow
+        noStroke();
+        fill(255, 153, 0);
+        arc(lampX + 0, lampY + 110, 28, 40, 180, 278);
+
+        //string of ball
+        stroke(5, 5, 5);
+        strokeWeight(2);
+        line(lampX - 20 + 1, lampY + 39, lampX - 20 + 1, lampY + 68);
+        //ball
+        fill(0, 0, 0);
+        ellipse(lampX - 20 + 1, lampY + 67, 10, 10);
+        //shine of ball
+        stroke(255, 255, 255);
+        point(lampX - 20 + 1, lampY + 65);
+        //shadow of lamp
+        noStroke();
+        fill(255, 163, 82);
+        quad(lampX - 20 + 2, lampY - 20 + 1, lampX - 6, lampY - 20 + 1, lampX - 7, lampY + 34, lampX - 30 + 1, lampY + 34);
+        //lines on right side of lamp
+        stroke(255, 162, 0);
+        line(lampX + 18, lampY - 10, lampX + 8, lampY - 10);
+        line(lampX + 20, lampY - 9, lampX + 27, lampY + 22);
+        //light
+        noStroke();
+        fill(252, 252, 136, 200);
+        quad(165, 139, 246, 139, 269, 192, 141, 191);
+
+        //penstand
+        strokeWeight(5);
+        stroke(0, 0, 0);
+        fill(255, 204, 0);
+        rect(280, 181, 30, 30, 2);
+        noStroke();
+        fill(255, 153, 0);
+        triangle(309, 209, 309, 184, 283, 211);
+
+        //pen
+        stroke(10, 10, 10);
+        strokeWeight(5);
+        line(286, 180, 282, 165);
+        stroke(255, 204, 0);
+        strokeWeight(6);
+        line(283, 169, 282, 165);
+
+        //drawers
+        fill(145, 106, 106);
+        stroke(0, 0, 0);
+        strokeWeight(5);
+        rect(143, 211, 183, 122, 2); //drawers
+        stroke(189, 145, 145);       //drawers shadow
+        line(148, 216, 322, 216);
+        line(148, 277, 322, 277);
+        stroke(0, 0, 0);
+        line(145, 271, 325, 272);    //middle line separating two drawers
+        stroke(71, 65, 71);
+        strokeWeight(9);
+        line(215, 247, 250, 247);    //shadows of handle
+        line(215, 306, 250, 306);
+        stroke(0, 0, 0);
+        strokeWeight(10);
+        line(215, 244, 250, 244);    //handle
+        line(215, 303, 250, 303);
+        strokeWeight(15);
+        line(168, 341, 181, 341);    //wheels
+        line(279, 341, 293, 341);
+
+        //floor
+        strokeWeight(8);
+        line(131, 351, 337, 351);
+        line(351, 351, 364, 351);
+
+        //brick texture
+        brick(34, 100);
+        brick(6, 144);
+
+      } else {
+        //lamp
+        var lampX = 200;
+        var lampY = 100;
+        stroke(0, 0, 0);
+        strokeWeight(5);
+        fill(245, 245, 245);
+        quad(lampX - 20, lampY - 30 + 8, lampX + 29, lampY - 30 + 8, lampX + 43, lampY + 37, lampX - 40 + 8, lampY + 37);
+        //stand of lamp
+        line(lampX + 6, lampY + 90, lampX + 6, lampY + 41);
+        //lamp bottom support
+        fill(255, 204, 0);
+        arc(lampX + 8, lampY + 110, 50, 50, 180, 360);
+        //lamp bottom support shadow
+        noStroke();
+        fill(255, 153, 0);
+        arc(lampX + 0, lampY + 110, 28, 40, 180, 278);
+
+        //string of ball
+        stroke(5, 5, 5);
+        strokeWeight(2);
+        line(lampX - 20 + 1, lampY + 39, lampX - 20 + 1, lampY + 51);
+        //ball
+        fill(0, 0, 0);
+        ellipse(lampX - 20 + 1, lampY + 57, 10, 10);
+        //shine of ball
+        stroke(255, 255, 255);
+        point(lampX - 20 + 1, lampY + 55);
+        //shadow of lamp
+        noStroke();
+        fill(194, 194, 194);
+        quad(lampX - 20 + 2, lampY - 20 + 1, lampX - 6, lampY - 20 + 1, lampX - 7, lampY + 34, lampX - 30 + 1, lampY + 34);
+        //lines on right side of lamp
+        stroke(194, 194, 194);
+        line(lampX + 18, lampY - 10, lampX + 8, lampY - 10);
+        line(lampX + 20, lampY - 9, lampX + 27, lampY + 22);
+
+        //penstand
+        strokeWeight(5);
+        stroke(0, 0, 0);
+        fill(255, 204, 0);
+        rect(280, 181, 30, 30, 2);
+        noStroke();
+        fill(255, 153, 0);
+        triangle(309, 209, 309, 184, 283, 211);
+
+        //pen
+        stroke(10, 10, 10);
+        strokeWeight(5);
+        line(286, 180, 282, 165);
+        stroke(255, 204, 0);
+        strokeWeight(6);
+        line(283, 169, 282, 165);
+
+        //drawers
+        fill(145, 106, 106);
+        stroke(0, 0, 0);
+        strokeWeight(5);
+        rect(143, 211, 183, 122, 2); //drawers
+        stroke(189, 145, 145);       //drawers shadow
+        line(148, 216, 322, 216);
+        line(148, 277, 322, 277);
+        stroke(0, 0, 0);
+        line(145, 271, 325, 272);    //middle line separating two drawers
+        stroke(71, 65, 71);
+        strokeWeight(9);
+        line(215, 247, 250, 247);    //shadows of handle
+        line(215, 306, 250, 306);
+        stroke(0, 0, 0);
+        strokeWeight(10);
+        line(215, 244, 250, 244);    //handle
+        line(215, 303, 250, 303);
+        strokeWeight(15);
+        line(168, 341, 181, 341);    //wheels
+        line(279, 341, 293, 341);
+
+        //floor
+        strokeWeight(8);
+        line(131, 351, 337, 351);
+        line(351, 351, 364, 351);
+
+        //brick texture
+        brick(34, 100);
+        brick(6, 144);
+      }
+    }
+
+    function brick(x, y) {
+      stroke(255, 222, 138);
+      line(x + 2, y, x + 100, y);
+      line(x + 20 + 3, y + 30, x + 25 + 100, y + 30);
+      line(x - 10 + 100, y, x - 10 + 100, y + 28);
+      line(x + 37, y, x + 37, y + 28);
+    }
+  </script>
+</body>
+</html>
